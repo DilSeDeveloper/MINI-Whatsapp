@@ -31,7 +31,8 @@
       <!-- Edit Form -->
       <form method="POST" action="/chats/<%= chat._id %>?_method=PUT">
   <label for="newMsg" class="label">Edit Message:</label>
-  <textarea id="newMsg" name="newMsg" rows="5" class="edit-box"><%= chat.msg %></textarea>
+  <textarea id="msg" name="msg" rows="5" class="edit-box"><%= chat.msg %></textarea>
+
   
   <div class="form-actions">
     <button class="btn edit">💾 Save Changes</button>

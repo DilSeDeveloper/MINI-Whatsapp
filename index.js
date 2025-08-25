@@ -32,20 +32,25 @@ app.get("/chats/new", (req,res)=>{
 });
 
 //create route
-app.post("/chats",(req,res)=>{
-    let {from,to,msg}=req.body;
-    let newChat= new Chat({
-        from:from,
-        to:to,
-        msg:msg,
-        created_at: new Date(),
-    });
-    newChat.save().then((res)=>{console.log("chat is saved")}).catch((err)=>{
-        console.log(err);
-    });
-    res.redirect("/chats");
-    
-})
+// create route
+app.post("/chats", async (req, res) => {
+    try {
+        let { from, to, msg } = req.body;
+        let newChat = new Chat({
+            from,
+            to,
+            msg,
+            created_at: new Date(),
+        });
+        await newChat.save();
+        console.log("Chat is saved:", newChat);
+        res.redirect("/chats");
+    } catch (err) {
+        console.error("Error saving chat:", err);
+        res.status(500).send("Something went wrong!");
+    }
+});
+
 
 //edit route
 app.get("/chats/:id/edit",async (req,res)=>{
@@ -56,14 +61,19 @@ app.get("/chats/:id/edit",async (req,res)=>{
 
 
 //update route
-app.put("/chats/:id",async(req,res)=>{
-    let { id }=req.params;
-    let {msg:newMsg} =req.body;
-    let updatedChat=await Chat.findByIdAndUpdate(id,{msg:newMsg},{runValidators:true, new:true});
+// update route
+app.put("/chats/:id", async (req, res) => {
+    let { id } = req.params;
+    let { msg } = req.body;   // ✅ directly get "msg" from form
+    let updatedChat = await Chat.findByIdAndUpdate(
+        id,
+        { msg },
+        { runValidators: true, new: true }
+    );
 
-    console.log(updatedChat);
+    console.log("Updated Chat:", updatedChat);
     res.redirect("/chats");
-})
+});
 
 //destroy routes
 app.delete("/chats/:id",async(req,res)=>{
