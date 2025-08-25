@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Write New Chat</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .chat-container {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 450px;
+    }
+
+    h3 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #333;
+      font-size: 22px;
+    }
+
+    .chat-form input,
+    .chat-form textarea {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 12px 14px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 15px;
+      transition: border 0.3s;
+    }
+
+    .chat-form input:focus,
+    .chat-form textarea:focus {
+      outline: none;
+      border-color: #25d366; /* WhatsApp green */
+      box-shadow: 0 0 5px rgba(37,211,102,0.3);
+    }
+
+    .chat-form textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    .chat-form button {
+      width: 100%;
+      padding: 12px;
+      background: #25d366;
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .chat-form button:hover {
+      background: #1ebc57;
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 15px;
+      text-align: center;
+      color: #555;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <h3>Write New Chat</h3>
+    <form class="chat-form" method="POST" action="/chats">
+      <input type="text" placeholder="Who are you?" name="from" required>
+      <textarea name="msg" placeholder="Write your message here..." required></textarea>
+      <input type="text" placeholder="Add receiver" name="to" required>
+      <button type="submit">Create Chat</button>
+    </form>
+    <a class="back-link" href="/chats">← Back to Chats</a>
+  </div>
+</body>
+</html>

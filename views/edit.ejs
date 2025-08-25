@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Chat</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <h1>✏️ Edit Chat</h1>
+    <nav>
+      <a href="/chats" class="btn new-chat">⬅ Back</a>
+    </nav>
+  </header>
+
+  <!-- Container -->
+  <main class="container">
+    <div class="chat-card">
+      <div class="chat-header">
+        <span><strong><%= chat.from %></strong></span>
+        <span>➡ <strong><%= chat.to %></strong></span>
+      </div>
+
+      <p style="margin-bottom:10px; font-size:14px; color:#666;">
+        Editing message sent on 
+        <i><%= chat.created_at.toLocaleString() %></i>
+      </p>
+
+      <!-- Edit Form -->
+      <form method="POST" action="/chats/<%= chat._id %>?_method=PUT">
+  <label for="newMsg" class="label">Edit Message:</label>
+  <textarea id="newMsg" name="newMsg" rows="5" class="edit-box"><%= chat.msg %></textarea>
+  
+  <div class="form-actions">
+    <button class="btn edit">💾 Save Changes</button>
+    <a href="/chats" class="btn delete">✖ Cancel</a>
+  </div>
+</form>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Mini WhatsApp | CRUD Practice Project</p>
+  </footer>
+</body>
+</html>

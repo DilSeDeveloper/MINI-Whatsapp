@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini WhatsApp</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="navbar">
+    <h1>💬 Mini WhatsApp</h1>
+    <nav>
+      <form method="GET" action="/chats/new">
+        <button class="btn new-chat">➕ New Chat</button>
+      </form>
+    </nav>
+  </header>
+
+  <!-- Chats Section -->
+  <main class="container">
+    <% if (chats.length === 0) { %>
+      <p class="empty">No chats yet. Start a new one!</p>
+    <% } else { %>
+      <% for(let chat of chats){ %>
+        <div class="chat-card">
+          <div class="chat-header">
+            <span class="from"><strong><%= chat.from %></strong></span>
+            <span class="to">➡ <strong><%= chat.to %></strong></span>
+          </div>
+
+          <div class="chat-message">
+            <p><%= chat.msg %></p>
+          </div>
+
+          <div class="chat-footer">
+            <small class="time">⏰ <%= chat.created_at.toLocaleString() %></small>
+            <div class="actions">
+              <form method="GET" action="/chats/<%= chat._id %>/edit">
+                <button class="btn edit">✏️ Edit</button>
+              </form>
+              <form method="POST" action="/chats/<%= chat._id %>?_method=DELETE">
+                <button class="btn delete">❌ Delete</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      <% } %>
+    <% } %>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Made with ❤️ for CRUD practice | Mini WhatsApp</p>
+  </footer>
+</body>
+</html>
